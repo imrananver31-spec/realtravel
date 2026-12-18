@@ -110,8 +110,8 @@ body{margin:0 auto;width:100%;display:flex;align-items:center;min-height:100vh;m
 #rt64-calc .rc-row label{white-space:nowrap}
 #rt64-calc .rc-entry{display:flex;flex-direction:column;justify-content:center}
 #rt64-calc .rc-top{min-height:24px}
-#rt64-calc .rc-fx{padding:16px;align-items:flex-start;gap:12px}
-#rt64-calc .rc-fx svg{width:22px;height:22px;margin-top:1px}
+#rt64-calc .rc-fx{padding:16px;align-items:center;gap:12px}
+#rt64-calc .rc-fx svg{width:22px;height:22px}
 #rt64-calc .rc-hint{margin-top:4px;font-size:14px;line-height:1.45;color:#406361}
 #rt64-calc .rc-actions button{font-size:15px}
 #rt64-calc .rc-actions button[data-rc=copy]{flex-shrink:0}
@@ -212,8 +212,6 @@ body{margin:0 auto;width:100%;display:flex;align-items:center;min-height:100vh;m
 #rt64-calc h1{text-wrap:balance}
 
 
-#rt64-calc #rt64-hint a{color:inherit;text-decoration:underline;text-decoration-color:#98bdb7;text-underline-offset:2px}
-#rt64-calc #rt64-hint a:hover{color:#10665c;text-decoration-color:currentColor}
 .embedded #rt64-calc footer{display:none}
 .embedded #rt64-calc{padding-top:4px}
 </style>
@@ -237,8 +235,8 @@ body{margin:0 auto;width:100%;display:flex;align-items:center;min-height:100vh;m
    </div>
    <div id="rt64-err" data-rc="err" role="status"></div>
    <div data-rc="editor" hidden><label for="rt64-own" data-rc="flabel">Курс от менеджера</label><input id="rt64-own" data-rc="own" maxlength="11" type="text" inputmode="decimal" autocomplete="off" placeholder="Например, 90,50" aria-describedby="rt64-warning"><div id="rt64-warning" class="rc-warn" data-rc="warning" role="status"></div></div>
-   <div class="rc-fx"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg><div><strong data-rc="rate"></strong><div id="rt64-hint" class="rc-hint" data-rc="hint"></div></div></div>
-   <button type="button" class="rc-link" data-rc="retry" hidden>Обновить курс ЦБ</button>
+   <div class="rc-fx"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg><div><strong data-rc="rate"></strong><div id="rt64-hint" class="rc-hint" data-rc="hint" hidden></div></div></div>
+   <button type="button" class="rc-link" data-rc="retry" hidden>Обновить курс</button>
    <button type="button" class="rc-link" data-rc="switch" hidden>Ввести курс от менеджера</button>
   </div>
   <div class="rc-ticket">
@@ -333,22 +331,14 @@ body{margin:0 auto;width:100%;display:flex;align-items:center;min-height:100vh;m
     node('editor').hidden=!editing;
     node('switch').hidden=!available;
     node('retry').hidden=available || pending;
-    set('switch',editing?'Вернуть расчёт по курсу ЦБ':'Ввести курс от менеджера');
+    set('switch',editing?'Вернуть автоматический курс':'Ввести курс от менеджера');
     set('name',name);
-    set('rate',ok ? '1 '+c+(editing?' = ':' ≈ ')+format(rate,2,6)+' ₽' : pending?'Загружаем курс…':available?'Введите курс':'Курс ЦБ недоступен');
-    let note;
-    if(editing) note=ok?'Используем введённый вами курс.':'Уточните курс у менеджера и введите его в поле выше.';
-    else if(available) note='Курс ЦБ на '+ruDay(quote.date)+' — '+format(quote.rate,2,4)+' ₽. Фиксированная надбавка по данным на 18.12.2026 — '+format((factor-1)*100,2,3)+' %.';
-    else note='Проверяем дату курса.';
-    if(available&&!editing) {
-      const source=document.createElement('a');
-      source.textContent='ЦБ';
-      source.title='Курсы Банка России на '+ruDay(quote.date);
-      source.href='https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&UniDbQuery.To='+ruDay(quote.date);
-      source.target='_blank';
-      source.rel='noopener noreferrer';
-      node('hint').replaceChildren('Курс ',source,note.slice('Курс ЦБ'.length));
-    } else set('hint',note);
+    set('rate',ok ? '1 '+c+(editing?' = ':' ≈ ')+format(rate,2,6)+' ₽' : pending?'Загружаем курс…':available?'Введите курс':'Курс недоступен');
+    const note = editing
+      ? (ok ? 'Используем введённый вами курс.' : 'Уточните курс у менеджера и введите его в поле выше.')
+      : '';
+    node('hint').hidden = !note;
+    set('hint',note);
     result='';
     set('status','');
     node('fallback').hidden=true;
@@ -359,7 +349,7 @@ body{margin:0 auto;width:100%;display:flex;align-items:center;min-height:100vh;m
     set('total',price);
     node('total').dataset.length=price.length>15?'long':price.length>11?'medium':'short';
     set('formula',formula);
-    if(payable) result='Real Travel 64 · '+name+' · '+ruDay(today())+'\nПримерная доплата за тур\n'+formula+' = '+price+'\n'+note;
+    if(payable) result='Real Travel 64 · '+name+' · '+ruDay(today())+'\nПримерная доплата за тур\n'+formula+' = '+price+(note?'\n'+note:'');
     node('copy').disabled=!payable;
     node('ask').firstChild.textContent=ok?'Уточнить сумму ':'Уточнить курс ';
   }
