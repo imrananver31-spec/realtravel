@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Отзывы клиентов — Real Travel 64</title>
+<style>
+:root{color-scheme:light;font:16px/1.48 'Montserrat',system-ui,'Segoe UI',sans-serif;color:#173f3b}
+*{box-sizing:border-box}
+body{margin:0;background:transparent}main{max-width:1160px;margin:auto;padding:16px clamp(8px,2vw,20px)}
+header,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin-bottom:20px}
+h2{font-size:clamp(28px,4vw,43px);line-height:1.06;font-weight:800;letter-spacing:-.04em;margin:0;color:#3a7571}
+a{color:#106b64;text-underline-offset:3px}
+a.go{font-weight:680;display:inline-flex;align-items:center;gap:16px;background:#166e67;color:#fff;min-height:44px;border-radius:12px;padding:12px 18px;font-size:15px;text-decoration:none}
+a.go:hover{background:#0b564f}
+a:focus-visible,button:focus-visible{outline:3px solid #ef9744;outline-offset:3px}
+#display{min-width:0}p{margin:8px 0;color:#456763;font-size:15px}
+aside{margin-bottom:22px;border:1px solid #c8dfdb;border-radius:14px;background:#eff8f5;padding:16px}
+aside b{font-size:16px}
+aside p{font-size:14px}
+.toolbar{justify-content:flex-start;gap:12px;margin:12px 0}
+.toolbar a{padding:7px 10px;border-radius:8px;display:inline-block;font-size:14px;font-weight:620}
+.toolbar a[aria-current]{background:#22635c;color:white;text-decoration:none}
+#address{display:block;width:100%;border:1px solid #aecdc6;background:white;color:#174e48;border-radius:8px;font-size:14px;padding:10px}
+#status{padding:12px 0}
+@media(max-width:550px){main{padding:12px 8px}header{align-items:flex-start;flex-direction:column;margin-bottom:12px}a.go{padding:10px 15px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<aside id="check" hidden>
+<b>Проверка виджетов Real Travel 64</b>
+<p>Сравните оба варианта с карточкой агентства в Саратове. Проверьте название, текст и дату свежего отзыва. Учитывайте возможную задержку обновления и сортировку.</p>
+<div class="toolbar"><a id="latest" href="?test=1">Последний код</a><a id="first" href="?test=1&amp;v=1">Первый код</a><a id="clean" target="_blank" rel="noopener">Открыть без панели</a></div>
+<p id="info" role="status">Подключаю скрипт…</p>
+<label for="address">Ссылка для «Обёртки» после проверки</label>
+<input id="address" readonly aria-label="Ссылка на страницу с выбранным кодом">
+</aside>
+<header>
+<h2>Несколько слов<br>наших клиентов</h2>
+<a class="go" href="https://2gis.ru/saratov/firm/70000001100879907/tab/reviews" target="_blank" rel="noopener noreferrer">Все отзывы в 2ГИС <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</header>
+<p id="status" role="status" hidden></p>
+<noscript><p>Откройте отзывы по кнопке «Все отзывы в 2ГИС».</p></noscript>
+<section id="display" aria-label="Отзывы о Real Travel 64">
+<div id="widget" class="rw-widget" data-widget="wg_8c92832b9277"></div>
+</section>
+</main>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ const params=new URLSearchParams(location.search);
+ const test=params.get('test')==='1',first=params.get('v')==='1';
+ const w=by('widget'),out=by('status'),container=by('display');
+ if(first)w.dataset.widget='wg_759a2322ba14';
+ const addr=location.protocol==='file:'?'https://imrananver31-spec.github.io/realtravel/otzyvy.html':location.origin+location.pathname;
+ if(test){
+  by('check').hidden=false;
+  by(first?'first':'latest').setAttribute('aria-current','page');
+  by('clean').href=by('address').value=addr+(first?'?v=1':'');
+  by('address').onclick=()=>by('address').select();
+ }
+ let loaded=false,broken=false,expired=false;
+ const update=()=>{
+   const hasBlock=container.getBoundingClientRect().height>95;
+   by('info').textContent=w.dataset.widget+' · '+(broken?'Скрипт не загрузился. Проверьте доступность otzyvist.ru и блокировщики в браузере.':
+     hasBlock?'Виджет занял место на странице. Визуально проверьте, что в нём есть отзывы именно вашего агентства.':
+     (loaded?'Скрипт загрузился. ':'Загружаю скрипт. ')+(expired?'Нет видимых карточек. Сравните с другим кодом и проверьте превью в кабинете Отзовиста.':'Ожидаю карточки…'));
+   out.hidden=hasBlock;
+   out.textContent=hasBlock?'':broken||expired?'Отзывы можно прочитать в 2ГИС по кнопке выше.':'Загружаем отзывы…';
+ };
+ const loader=document.createElement('script');
+ loader.id='otzyvist';loader.async=true;loader.src='https://otzyvist.ru/w.js';
+ loader.addEventListener('load',()=>{loaded=true;update()});
+ loader.addEventListener('error',()=>{broken=true;update()});
+ if('ResizeObserver' in window)new ResizeObserver(update).observe(container);
+ setTimeout(()=>{expired=true;update()},15000);
+ update();
+ document.body.appendChild(loader);
+})();
+</script>
+</body>
+</html>
