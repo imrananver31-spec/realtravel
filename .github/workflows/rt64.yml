@@ -1,0 +1,76 @@
+# Real Travel 64. Весь этот текст вставить в .github/workflows/rt64.yml
+name: RT64
+'on':
+  push:
+    paths:
+      - '.github/workflows/rt64.yml'
+      - 'rt64.py'
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: realtravel64-rates-v1
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Подготовить браузер для динамических страниц
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rt64"
+          "$RUNNER_TEMP/rt64/bin/python" -m pip install --retries 1 'playwright>=1.53,<2' || echo "::warning::Только HTML и JSON"
+      - name: Проверить 21 оператора
+        run: |
+          "$RUNNER_TEMP/rt64/bin/python" rt64.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rt64-snapshot
+          path: rates.json
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: collect
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: rt64-snapshot
+          path: snapshot
+      - name: Опубликовать только rates.json в отдельной ветке
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f snapshot/rates.json && test ! -L snapshot/rates.json || exit 1
+          jq -e '.format == "realtravel64.rates.v1" and (.rates | length > 0 and length <= 21)' snapshot/rates.json >/dev/null
+          gh auth setup-git
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          branch=rt64-courses-v1
+          previous=$(git ls-remote --heads "$remote" "refs/heads/$branch")
+          if [[ -z "$previous" ]]; then
+            git init -q -b "$branch" data
+            git -C data remote add origin "$remote"
+          else
+            git clone -q --depth=1 --single-branch --branch "$branch" "$remote" data
+            test "$(git -C data ls-files)" = 'rates.json'
+            test -f data/rates.json && test ! -L data/rates.json || exit 1
+            jq -e '.format=="realtravel64.rates.v1"' data/rates.json >/dev/null
+            if [[ "$(jq -r .checked snapshot/rates.json)" < "$(jq -r .checked data/rates.json)" ]]; then exit 1; fi
+          fi
+          cp snapshot/rates.json data/rates.json
+          cd data
+          git add -- rates.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Курсы для Real Travel 64'
+          git push -q origin "HEAD:refs/heads/$branch"
