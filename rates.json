@@ -1,20 +1,20 @@
 {
-  "checked": "2026-12-23T12:52:32+03:00",
+  "checked": "2026-12-23T20:15:49+03:00",
   "date": "2026-12-23",
   "format": "realtravel64.rates.v1",
   "rates": {
     "ambotis": {
       "EUR": "92.16",
       "USD": "86.07",
-      "checked": "2026-12-23T12:51:57+03:00",
+      "checked": "2026-12-23T20:14:38+03:00",
       "kind": "dated",
       "source": "Ambotis",
-      "url": "https://online.ambotis.ru/search_tour"
+      "url": "https://www.ambotis.ru/turagentstvam/informatsiya/kurs-valyut/"
     },
     "anex": {
       "EUR": "94.37",
       "USD": "88.14",
-      "checked": "2026-12-23T12:30:00+03:00",
+      "checked": "2026-12-23T20:00:00+03:00",
       "kind": "backup",
       "source": "ТурКурс",
       "url": "https://tour-kurs.ru/"
@@ -22,7 +22,7 @@
     "biblio": {
       "EUR": "94.82",
       "USD": "88.56",
-      "checked": "2026-12-23T12:30:00+03:00",
+      "checked": "2026-12-23T20:00:00+03:00",
       "kind": "backup",
       "source": "ТурКурс",
       "url": "https://tour-kurs.ru/"
@@ -30,7 +30,7 @@
     "clickvoyage": {
       "EUR": "92.1582",
       "USD": "86.0729",
-      "checked": "2026-12-23T12:52:05+03:00",
+      "checked": "2026-12-23T20:14:15+03:00",
       "kind": "dated",
       "source": "Клик вояж",
       "url": "https://clickvoyage.ru/archive-currency-rate/"
@@ -38,7 +38,7 @@
     "coral": {
       "EUR": "94.46",
       "USD": "88.22",
-      "checked": "2026-12-23T12:30:00+03:00",
+      "checked": "2026-12-23T20:00:00+03:00",
       "kind": "backup",
       "source": "ТурКурс",
       "url": "https://tour-kurs.ru/"
@@ -46,7 +46,7 @@
     "delfin": {
       "EUR": "94.82",
       "USD": "86.4",
-      "checked": "2026-12-23T12:52:03+03:00",
+      "checked": "2026-12-23T20:14:13+03:00",
       "kind": "dated",
       "source": "Дельфин",
       "url": "https://www.delfin-tour.ru/"
@@ -54,7 +54,7 @@
     "fstravel": {
       "EUR": "94.2",
       "USD": "88",
-      "checked": "2026-12-23T12:51:56+03:00",
+      "checked": "2026-12-23T20:13:59+03:00",
       "kind": "dated",
       "source": "Fun&Sun",
       "url": "https://b2b.fstravel.com/search_tour"
@@ -62,7 +62,7 @@
     "intourist": {
       "EUR": "92.1600",
       "USD": "85.2500",
-      "checked": "2026-12-23T12:52:09+03:00",
+      "checked": "2026-12-23T20:14:11+03:00",
       "kind": "dated",
       "source": "Intourist",
       "url": "https://intourist.ru/"
@@ -70,7 +70,7 @@
     "itm": {
       "EUR": "93.0444",
       "USD": "86.9005",
-      "checked": "2026-12-23T12:51:58+03:00",
+      "checked": "2026-12-23T20:14:00+03:00",
       "kind": "dated",
       "source": "ITM Group",
       "url": "https://itmgroup.ru/msk/agentam/rates-history/"
@@ -78,7 +78,7 @@
     "izi": {
       "EUR": "94.37",
       "USD": "88.14",
-      "checked": "2026-12-23T12:52:06+03:00",
+      "checked": "2026-12-23T20:14:14+03:00",
       "kind": "dated",
       "source": "Izi Tour",
       "url": "https://agent.izi.tours/?page_id=1667"
@@ -86,7 +86,7 @@
     "kazunion": {
       "EUR": "90.386",
       "USD": "84.8315",
-      "checked": "2026-12-23T12:15:04+03:00",
+      "checked": "2026-12-23T20:15:01+03:00",
       "kind": "backup",
       "source": "OllyTours",
       "url": "https://ollytours.online/kursy-valyut-turoperatorov/"
@@ -94,31 +94,31 @@
     "loti": {
       "EUR": "91.36",
       "USD": "85.33",
-      "checked": "2026-12-23T12:51:57+03:00",
-      "kind": "dated",
-      "source": "Loti",
-      "url": "https://agency.loti.ru/Currency"
+      "checked": "2026-12-23T20:00:00+03:00",
+      "kind": "backup",
+      "source": "ТурКурс",
+      "url": "https://tour-kurs.ru/"
     },
     "oneclick": {
       "EUR": "91.72",
       "USD": "85.25",
-      "checked": "2026-12-23T12:51:59+03:00",
-      "kind": "dated",
-      "source": "OneClick.Travel",
-      "url": "https://b2b.oneclick.travel/search_tour"
+      "checked": "2026-12-23T20:15:43+03:00",
+      "kind": "backup",
+      "source": "Коптур",
+      "url": "https://koptur.ru/kursy-valyut"
     },
     "onetouch": {
       "EUR": "90.829",
       "USD": "84.8315",
-      "checked": "2026-12-23T12:52:01+03:00",
-      "kind": "dated",
-      "source": "OneTouch.Travel",
-      "url": "https://b2b.onetouch.travel/"
+      "checked": "2026-12-23T20:15:01+03:00",
+      "kind": "backup",
+      "source": "OllyTours",
+      "url": "https://ollytours.online/kursy-valyut-turoperatorov/"
     },
     "onlineexpress": {
       "EUR": "92.16",
       "USD": "86.08",
-      "checked": "2026-12-23T12:52:01+03:00",
+      "checked": "2026-12-23T20:14:04+03:00",
       "kind": "header",
       "source": "OnlineExpress",
       "url": "https://www.online-express.ru/"
@@ -126,7 +126,7 @@
     "pac": {
       "EUR": "93.0444",
       "USD": "86.9005",
-      "checked": "2026-12-23T12:52:02+03:00",
+      "checked": "2026-12-23T20:14:04+03:00",
       "kind": "dated",
       "source": "Pac Group",
       "url": "https://www.pac.ru/help/currency/"
@@ -134,15 +134,15 @@
     "pegas": {
       "EUR": "94.60",
       "USD": "88.35",
-      "checked": "2026-12-23T12:52:01+03:00",
-      "kind": "dated",
-      "source": "Pegas Touristik",
-      "url": "https://agency.pegast.ru/"
+      "checked": "2026-12-23T20:00:00+03:00",
+      "kind": "backup",
+      "source": "ТурКурс",
+      "url": "https://tour-kurs.ru/"
     },
     "resort": {
       "EUR": "92.1582",
       "USD": "85.6591",
-      "checked": "2026-12-23T12:15:04+03:00",
+      "checked": "2026-12-23T20:15:01+03:00",
       "kind": "backup",
       "source": "OllyTours",
       "url": "https://ollytours.online/kursy-valyut-turoperatorov/"
@@ -150,7 +150,7 @@
     "russianexpress": {
       "EUR": "91.28",
       "USD": "85.25",
-      "checked": "2026-12-23T12:52:05+03:00",
+      "checked": "2026-12-23T20:14:09+03:00",
       "kind": "header",
       "source": "Russian Express",
       "url": "https://r-express.ru/fin-conditions/archive/"
@@ -158,7 +158,7 @@
     "space": {
       "EUR": "91.27",
       "USD": "85.25",
-      "checked": "2026-12-23T12:52:03+03:00",
+      "checked": "2026-12-23T20:14:13+03:00",
       "kind": "header",
       "source": "Space Travel",
       "url": "https://www.space-travel.ru/"
@@ -166,7 +166,7 @@
     "sunmar": {
       "EUR": "94.46",
       "USD": "88.22",
-      "checked": "2026-12-23T12:30:00+03:00",
+      "checked": "2026-12-23T20:00:00+03:00",
       "kind": "backup",
       "source": "ТурКурс",
       "url": "https://tour-kurs.ru/"
